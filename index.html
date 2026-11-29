@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>過故人莊打怪 RPG：勇士試煉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,400..600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy base surfaces */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-paper-card: #fffcf6;
+
+      /* Canopy ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Canopy lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Canopy accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fae1e0;
+      --on-error-container: #7c1f1d;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Semantic & focus */
+      --positive: #2d6a4f;
+      --warning: #b86e14;
+      --focus: #366948;
+
+      /* Hand-drawn colored-pencil illustration palette */
+      --pencil-ink: #38332e;
+      --pencil-wood: #7a4e2d;
+      --pencil-wood-light: #b88354;
+      --pencil-wood-mid: #96643c;
+      --pencil-wood-dark: #52321b;
+      --pencil-sky: #dcebe6;
+      --pencil-sky-warm: #f6e7c8;
+      --pencil-sun: #f5cc7a;
+      --pencil-gold-ink: #9c6216;
+      --pencil-leaf: #689f72;
+      --pencil-leaf-dark: #284f36;
+      --pencil-moss: #9bbd7e;
+      --pencil-earth: #c9b593;
+      --pencil-skin: #fad6b8;
+      --pencil-cheek: #eb9a8c;
+      --pencil-robe: #3f6d8a;
+      --pencil-robe-light: #5c8ead;
+      --pencil-hat: #554378;
+      --pencil-hat-band: #e6b450;
+      --pencil-crystal: #3c98b5;
+      --pencil-crystal-light: #9cd9ea;
+      --pencil-potion: #d6554f;
+      --pencil-potion-light: #f29f9b;
+      --pencil-talisman: #e8ba54;
+      --pencil-wolf: #7c858e;
+      --pencil-wolf-belly: #d8d3ca;
+      --pencil-scorpion: #7d4e78;
+      --pencil-scorpion-light: #b282ad;
+      --pencil-demon: #4c6473;
+      --pencil-demon-horn: #e8b05c;
+      --pencil-dragon: #c24b38;
+      --pencil-dragon-belly: #ebd29b;
+      --pencil-boss: #472d4c;
+      --pencil-boss-glow: #d97757;
+      --pencil-hp-bar: #549967;
+      --pencil-enemy-bar: #c94e46;
+
+      /* Typography */
+      --font-headline: 'Noto Serif TC', 'Literata', serif;
+      --font-body: 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --display-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.15rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.16vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape */
+      --rounded: 0.75rem;
+      --rounded-lg: 1.125rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgba(42, 48, 43, 0.07);
+      --shadow-soft-hover: 0 8px 26px rgba(42, 48, 43, 0.12);
+      --shadow-sketch: 3px 3px 0px rgba(56, 51, 46, 0.12);
+      --border-soft: 1px solid rgba(203, 197, 184, 0.75);
+      --border-pencil: 2px solid #38332e;
+      --border-pencil-soft: 1.5px solid rgba(56, 51, 46, 0.45);
+      --focus-glow: 0 0 0 4px rgba(54, 105, 72, 0.22);
+      --paper-dot: radial-gradient(rgba(143, 88, 34, 0.06) 1px, transparent 1px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image: var(--paper-dot);
+      background-size: 18px 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Title Banner */
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px dashed var(--outline-variant);
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    h1.game-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 58ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Canopy Almanac Stage Strip */
+    .stage-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-pencil-soft);
+      box-shadow: var(--shadow-sketch);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .stage-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stage-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .stage-cell {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border: 1.5px solid transparent;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .stage-cell.is-current {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+      transform: translateY(-1px);
+    }
+
+    .stage-cell.is-cleared {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Player HUD Stats Bar */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-pencil-soft);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stat-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .stat-icon-wrap.is-hp { color: var(--error); background: var(--error-container); }
+    .stat-icon-wrap.is-gold { color: var(--tertiary); background: var(--tertiary-container); }
+    .stat-icon-wrap.is-atk { color: var(--pencil-crystal); background: var(--pencil-sky); }
+    .stat-icon-wrap.is-combo { color: var(--primary); background: var(--primary-container); }
+
+    .stat-meta {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .mini-hp-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: 4px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .mini-hp-fill {
+      height: 100%;
+      background: var(--pencil-hp-bar);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .mini-hp-fill.is-low {
+      background: var(--error);
+    }
+
+    /* Main Arena Two-Column Workspace */
+    .arena-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.12fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-pencil-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Scene Canvas (Battle / Shop / Result) */
+    .scene-card {
+      padding: var(--space-md);
+      background: var(--surface-paper-card);
+      border: var(--border-pencil);
+      box-shadow: var(--shadow-sketch);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .stage-banner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1.5px solid var(--tertiary);
+    }
+
+    .enemy-hp-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1;
+      max-width: 280px;
+      min-width: 170px;
+    }
+
+    .enemy-hp-text {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--error);
+    }
+
+    .enemy-hp-track {
+      flex: 1;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--pencil-ink);
+      overflow: hidden;
+    }
+
+    .enemy-hp-fill {
+      height: 100%;
+      background: var(--pencil-enemy-bar);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Hand-drawn Illustration Stage */
+    .battle-stage-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 230px;
+      border-radius: var(--rounded);
+      border: var(--border-pencil);
+      overflow: hidden;
+      background: var(--pencil-sky);
+    }
+
+    .battle-svg-bg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .actor-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .mage-wrap {
+      position: absolute;
+      left: 7%;
+      bottom: 8%;
+      width: 32%;
+      max-width: 155px;
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-origin: center bottom;
+    }
+
+    .monster-wrap {
+      position: absolute;
+      right: 7%;
+      bottom: 8%;
+      width: 36%;
+      max-width: 180px;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+      transform-origin: center bottom;
+    }
+
+    .mage-wrap.is-attacking {
+      animation: mageCast 420ms var(--ease-out);
+    }
+    .mage-wrap.is-hurt {
+      animation: shakeHurt 380ms var(--ease-out);
+    }
+    .monster-wrap.is-hit {
+      animation: monsterHit 420ms var(--ease-out);
+    }
+    .monster-wrap.is-lunging {
+      animation: monsterLunge 420ms var(--ease-out);
+    }
+    .monster-wrap.is-defeated {
+      opacity: 0.18;
+      transform: translateY(12px) scale(0.85);
+    }
+
+    .spell-bolt {
+      position: absolute;
+      left: 34%;
+      bottom: 36%;
+      width: 44px;
+      height: 44px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .spell-bolt.is-flying {
+      animation: boltFly 380ms var(--ease-out);
+    }
+
+    .floating-dmg {
+      position: absolute;
+      top: 18%;
+      font-family: var(--font-label);
+      font-weight: 900;
+      font-size: 1.25rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--pencil-ink);
+      background: var(--surface-paper-card);
+      box-shadow: var(--shadow-sketch);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .floating-dmg.is-enemy {
+      right: 14%;
+      color: var(--primary);
+      animation: floatPop 850ms var(--ease-out);
+    }
+    .floating-dmg.is-player {
+      left: 12%;
+      color: var(--error);
+      animation: floatPop 850ms var(--ease-out);
+    }
+
+    @keyframes mageCast {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(18px) scale(1.06) rotate(3deg); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes monsterHit {
+      0% { transform: translateX(0); filter: brightness(1); }
+      25% { transform: translateX(10px) rotate(4deg); filter: brightness(1.3); }
+      60% { transform: translateX(-6px) rotate(-3deg); }
+      100% { transform: translateX(0); filter: brightness(1); }
+    }
+    @keyframes monsterLunge {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(-22px) scale(1.07) rotate(-3deg); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes shakeHurt {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px) rotate(-4deg); }
+      65% { transform: translateX(8px) rotate(3deg); }
+    }
+    @keyframes boltFly {
+      0% { opacity: 0; transform: translateX(0) scale(0.6); }
+      20% { opacity: 1; transform: translateX(30px) scale(1.1); }
+      85% { opacity: 1; transform: translateX(165px) scale(1.15) rotate(160deg); }
+      100% { opacity: 0; transform: translateX(195px) scale(0.5); }
+    }
+    @keyframes floatPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.8); }
+      20% { opacity: 1; transform: translateY(0) scale(1.06); }
+      80% { opacity: 1; transform: translateY(-16px) scale(1); }
+      100% { opacity: 0; transform: translateY(-24px) scale(0.95); }
+    }
+
+    /* Quick Battle Inventory Strip */
+    .bag-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+
+    .bag-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .bag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper-card);
+      border: 1.5px solid var(--outline-variant);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--pencil-ink);
+      box-shadow: var(--shadow-sketch);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--pencil-leaf-dark);
+      transform: translateY(-2px);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    .btn-warm {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: var(--shadow-sketch);
+    }
+    .btn-warm:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    /* Question Panel */
+    .question-card {
+      background: var(--surface-paper-card);
+      border: var(--border-pencil);
+      box-shadow: var(--shadow-sketch);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-tag {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      transform: translateX(3px);
+    }
+
+    .option-key {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper-card);
+      border: 1.5px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Feedback & Explanation Box */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: fadeSlideUp 260ms var(--ease-out);
+    }
+
+    .feedback-box.is-error {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .feedback-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .feedback-exp {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Wooden Shop View */
+    .shop-container {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .shop-scene-banner {
+      position: relative;
+      border-radius: var(--rounded-lg);
+      border: var(--border-pencil);
+      box-shadow: var(--shadow-sketch);
+      overflow: hidden;
+      background: var(--pencil-wood-light);
+    }
+
+    .shop-svg {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      display: block;
+    }
+
+    .shop-greeting {
+      background: var(--surface-paper-card);
+      border-top: var(--border-pencil);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .shop-item-card {
+      background: var(--surface-paper-card);
+      border: var(--border-pencil);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sketch);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+
+    .shop-item-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .shop-item-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--border-pencil-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shop-item-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .shop-price-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-tertiary-container);
+      background: var(--tertiary-container);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded-full);
+      margin-top: 0.25rem;
+    }
+
+    .shop-status-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid var(--primary);
+    }
+    .shop-status-msg.is-warn {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Result / Settlement & Defeat Views */
+    .result-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .rank-hero-card {
+      background: var(--surface-paper-card);
+      border: var(--border-pencil);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sketch);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xl);
+      justify-content: space-between;
+    }
+
+    .rank-medal {
+      width: 112px;
+      height: 112px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      border: 3px solid var(--pencil-ink);
+      box-shadow: var(--shadow-sketch);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rank-letter {
+      font-family: var(--font-headline);
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--on-tertiary-container);
+    }
+
+    .rank-sub {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .mistake-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .mistake-item {
+      background: var(--surface-paper-card);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-pencil-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Poem Drawer */
+    .poem-drawer {
+      background: var(--surface-paper-card);
+      border: var(--border-pencil);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sketch);
+    }
+
+    .poem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .poem-verses {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 2;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .poem-notes {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Container query adaptation */
+    .arena-pane { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .q-prompt { font-size: 1.15rem; }
+      .option-btn { padding: 0.65rem 0.8rem; font-size: 0.94rem; }
+    }
+
+    /* Responsive layout shifts */
+    @media (max-width: 880px) {
+      .arena-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .rank-hero-card {
+        padding: var(--space-lg);
+      }
+      .battle-stage-viewport {
+        min-height: 200px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared SVG colored-pencil sketch filter -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="pencil-sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="page-grid">
+    <!-- Top Header -->
+    <header class="hero-header">
+      <div class="title-group">
+        <span class="kicker">
+          <i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i>
+          國小六年級國語互動冒險試煉
+        </span>
+        <h1 class="game-title">過故人莊打怪 RPG：勇士試煉</h1>
+        <p class="subtitle">化身見習魔法師，答對孟浩然《過故人莊》詩詞試煉題目，施展魔法擊敗五大關卡怪物吧！</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-poem" onclick="togglePoemDrawer()">
+          <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+          原詩小抄
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-sound" onclick="toggleSound()">
+          <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+          音效：開
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset" onclick="handleResetClick(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          重新開始
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Poem Reference Drawer -->
+    <section id="poem-drawer" class="poem-drawer hidden" aria-label="過故人莊原詩對照">
+      <div class="poem-grid">
+        <div>
+          <span class="kicker">唐・孟浩然（五言律詩）</span>
+          <p class="poem-verses">
+            故人具雞黍，邀我至田家。<br>
+            綠樹村邊合，青山郭外斜。<br>
+            開軒面場圃，把酒話桑麻。<br>
+            待到重陽日，還來就菊花。
+          </p>
+        </div>
+        <div class="poem-notes">
+          <strong>旅途提示：</strong>全詩四聯八句、共四十字，押「家、斜(ㄒㄧㄚˊ)、麻、花」韻。中間的頷聯（綠樹／青山）與頸聯（開軒／把酒）對仗工整，表現農莊恬靜閒適與老友深厚情誼。
+        </div>
+      </div>
+    </section>
+
+    <!-- Canopy 5-Stage Progress Strip -->
+    <section class="stage-strip" aria-label="關卡冒險進度">
+      <div class="stage-strip-label">
+        <i data-lucide="map" width="16" height="16" aria-hidden="true"></i>
+        五大試煉關卡
+      </div>
+      <div class="stage-cells" id="stage-cells"></div>
+    </section>
+
+    <!-- Player Status HUD -->
+    <section class="hud-grid" aria-label="魔法師角色數值">
+      <div class="stat-tile">
+        <div class="stat-icon-wrap is-hp">
+          <i data-lucide="heart" width="20" height="20" aria-hidden="true"></i>
+        </div>
+        <div class="stat-meta">
+          <span class="stat-label">生命值 HP</span>
+          <span class="stat-value" id="hud-hp">100 / 100</span>
+          <div class="mini-hp-track">
+            <div class="mini-hp-fill" id="hud-hp-bar" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-tile">
+        <div class="stat-icon-wrap is-gold">
+          <i data-lucide="coins" width="20" height="20" aria-hidden="true"></i>
+        </div>
+        <div class="stat-meta">
+          <span class="stat-label">冒險金幣</span>
+          <span class="stat-value" id="hud-gold">50</span>
+        </div>
+      </div>
+
+      <div class="stat-tile">
+        <div class="stat-icon-wrap is-atk">
+          <i data-lucide="wand-2" width="20" height="20" aria-hidden="true"></i>
+        </div>
+        <div class="stat-meta">
+          <span class="stat-label">魔法攻擊力</span>
+          <span class="stat-value" id="hud-atk">25</span>
+        </div>
+      </div>
+
+      <div class="stat-tile">
+        <div class="stat-icon-wrap is-combo">
+          <i data-lucide="flame" width="20" height="20" aria-hidden="true"></i>
+        </div>
+        <div class="stat-meta">
+          <span class="stat-label">答題連勝／進度</span>
+          <span class="stat-value" id="hud-progress">0 連勝 · 0 題</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: BATTLE ARENA -->
+    <section id="view-battle" class="arena-layout">
+      <!-- Left Column: Hand-drawn Forest Stage & Bag -->
+      <div class="card scene-card arena-pane">
+        <div class="stage-banner-row">
+          <span class="stage-badge" id="battle-stage-badge">第 1 關 · 森林野狼</span>
+          <div class="enemy-hp-box">
+            <span class="enemy-hp-text" id="enemy-hp-text">HP 100/100</span>
+            <div class="enemy-hp-track">
+              <div class="enemy-hp-fill" id="enemy-hp-bar" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colored Pencil Fantasy Forest Stage -->
+        <div class="battle-stage-viewport" id="battle-viewport">
+          <svg class="battle-svg-bg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g filter="url(#pencil-sketch)">
+              <!-- Sky & Sun -->
+              <rect width="640" height="400" fill="var(--pencil-sky)" />
+              <ellipse cx="520" cy="85" rx="46" ry="46" fill="var(--pencil-sun)" opacity="0.85" />
+              <ellipse cx="520" cy="85" rx="64" ry="64" fill="var(--pencil-sun)" opacity="0.25" />
+
+              <!-- Distant Mountains (青山郭外斜) -->
+              <path d="M-20 265 Q120 140 270 230 T530 185 T670 250 L670 400 L-20 400 Z" fill="var(--pencil-leaf)" opacity="0.45" stroke="var(--pencil-ink)" stroke-width="2" />
+              <path d="M90 280 Q250 165 410 250 T660 220 L660 400 L90 400 Z" fill="var(--pencil-leaf-dark)" opacity="0.32" />
+
+              <!-- Trees (綠樹村邊合) -->
+              <g id="forest-trees">
+                <rect x="42" y="185" width="16" height="105" rx="4" fill="var(--pencil-wood)" stroke="var(--pencil-ink)" stroke-width="2" />
+                <circle cx="50" cy="168" r="42" fill="var(--pencil-leaf)" stroke="var(--pencil-ink)" stroke-width="2.2" />
+                <circle cx="28" cy="182" r="28" fill="var(--pencil-moss)" stroke="var(--pencil-ink)" stroke-width="1.8" />
+                <circle cx="72" cy="180" r="26" fill="var(--pencil-leaf-dark)" opacity="0.7" />
+
+                <rect x="556" y="190" width="18" height="105" rx="4" fill="var(--pencil-wood)" stroke="var(--pencil-ink)" stroke-width="2" />
+                <circle cx="565" cy="172" r="46" fill="var(--pencil-leaf)" stroke="var(--pencil-ink)" stroke-width="2.2" />
+                <circle cx="592" cy="186" r="28" fill="var(--pencil-moss)" stroke="var(--pencil-ink)" stroke-width="1.8" />
+
+                <!-- Distant cottage silhouette -->
+                <rect x="285" y="218" width="46" height="32" fill="var(--surface-paper-card)" stroke="var(--pencil-ink)" stroke-width="2" />
+                <polygon points="278,220 308,196 338,220" fill="var(--pencil-wood-light)" stroke="var(--pencil-ink)" stroke-width="2" />
+                <rect x="303" y="232" width="10" height="18" fill="var(--pencil-wood-dark)" />
+              </g>
+
+              <!-- Meadow Ground & Path -->
+              <path d="M-20 278 Q180 255 360 278 T660 268 L660 405 L-20 405 Z" fill="var(--pencil-moss)" stroke="var(--pencil-ink)" stroke-width="2.2" />
+              <path d="M85 400 Q250 320 330 282 L370 284 Q345 335 450 400 Z" fill="var(--pencil-earth)" opacity="0.75" />
+
+              <!-- Chrysanthemum flowers (還來就菊花) -->
+              <g>
+                <circle cx="66" cy="348" r="7" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+                <circle cx="82" cy="356" r="6" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+                <circle cx="578" cy="346" r="7" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+                <circle cx="556" cy="358" r="6" fill="var(--surface-paper-card)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+              </g>
+            </g>
+          </svg>
+
+          <!-- Characters Layer -->
+          <div class="actor-layer">
+            <!-- Mage SVG -->
+            <div class="mage-wrap" id="mage-actor">
+              <svg viewBox="0 0 180 200" aria-hidden="true">
+                <g filter="url(#pencil-sketch)">
+                  <!-- Shadow -->
+                  <ellipse cx="86" cy="184" rx="46" ry="10" fill="var(--pencil-ink)" opacity="0.18" />
+                  <!-- Staff -->
+                  <line x1="138" y1="45" x2="128" y2="182" stroke="var(--pencil-wood)" stroke-width="7" stroke-linecap="round" />
+                  <line x1="138" y1="45" x2="128" y2="182" stroke="var(--pencil-ink)" stroke-width="2" stroke-linecap="round" />
+                  <polygon points="138,24 150,42 138,56 126,42" fill="var(--pencil-crystal)" stroke="var(--pencil-ink)" stroke-width="2.4" />
+                  <circle cx="138" cy="40" r="5" fill="var(--pencil-crystal-light)" />
+                  <!-- Robe -->
+                  <path d="M54 114 L42 178 Q86 188 122 176 L108 114 Z" fill="var(--pencil-robe)" stroke="var(--pencil-ink)" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M68 116 L60 176 L88 178 L88 116 Z" fill="var(--pencil-robe-light)" opacity="0.7" />
+                  <!-- Scarf / Collar -->
+                  <path d="M56 108 Q82 124 108 108 L104 122 Q82 134 60 122 Z" fill="var(--pencil-hat-band)" stroke="var(--pencil-ink)" stroke-width="2.4" />
+                  <!-- Head -->
+                  <circle cx="82" cy="84" r="28" fill="var(--pencil-skin)" stroke="var(--pencil-ink)" stroke-width="3" />
+                  <!-- Cheeks & Eyes -->
+                  <circle cx="68" cy="92" r="4.5" fill="var(--pencil-cheek)" opacity="0.75" />
+                  <circle cx="96" cy="92" r="4.5" fill="var(--pencil-cheek)" opacity="0.75" />
+                  <circle cx="74" cy="83" r="3.6" fill="var(--pencil-ink)" />
+                  <circle cx="93" cy="83" r="3.6" fill="var(--pencil-ink)" />
+                  <path d="M78 94 Q83 99 88 94" fill="none" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linecap="round" />
+                  <!-- Wizard Hat -->
+                  <path d="M36 66 Q82 54 128 66 Q116 74 82 72 Q48 74 36 66 Z" fill="var(--pencil-hat)" stroke="var(--pencil-ink)" stroke-width="3" />
+                  <path d="M54 64 L78 16 Q84 12 90 18 L108 64 Z" fill="var(--pencil-hat)" stroke="var(--pencil-ink)" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M56 58 Q82 53 106 58 L108 65 Q82 60 54 65 Z" fill="var(--pencil-hat-band)" stroke="var(--pencil-ink)" stroke-width="2" />
+                  <polygon points="82,31 85,38 92,38 86,42 88,49 82,45 76,49 78,42 72,38 79,38" fill="var(--pencil-sun)" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Magic Spell Projectile -->
+            <div class="spell-bolt" id="spell-bolt">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <polygon points="32,4 40,22 60,24 44,36 49,56 32,45 15,56 20,36 4,24 24,22" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+                <circle cx="32" cy="32" r="9" fill="var(--pencil-crystal-light)" />
+              </svg>
+            </div>
+
+            <!-- Dynamic Monster SVG Container -->
+            <div class="monster-wrap" id="monster-actor"></div>
+
+            <!-- Floating Damage Badge -->
+            <div class="floating-dmg hidden" id="floating-dmg"></div>
+          </div>
+        </div>
+
+        <!-- Bag & Quick Actions -->
+        <div class="bag-bar">
+          <div class="bag-items">
+            <span class="bag-pill" title="回血藥水">
+              <i data-lucide="flask-conical" width="15" height="15" aria-hidden="true"></i>
+              藥水：<strong id="bag-potion-count">0</strong>
+            </span>
+            <span class="bag-pill" title="復活符">
+              <i data-lucide="scroll-text" width="15" height="15" aria-hidden="true"></i>
+              復活符：<strong id="bag-talisman-count">0</strong>
+            </span>
+          </div>
+          <button type="button" class="btn btn-warm btn-sm" id="btn-use-potion-battle" onclick="usePotionInBattle()">
+            <i data-lucide="heart-pulse" width="16" height="16" aria-hidden="true"></i>
+            喝回血藥水 (+45 HP)
+          </button>
+        </div>
+
+        <p id="battle-tip" style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+          提示：答對問題可發動魔法攻擊並獲得金幣，連勝 3 題以上還會有額外金幣獎勵！
+        </p>
+      </div>
+
+      <!-- Right Column: Quiz Battle Card -->
+      <div class="card question-card arena-pane">
+        <div class="q-header">
+          <span class="q-tag" id="q-category-tag">國學常識</span>
+          <span class="q-tag" id="q-counter-tag">第 1 題</span>
+        </div>
+
+        <h2 class="q-prompt" id="q-prompt">題目載入中…</h2>
+
+        <div class="options-list" id="options-list" role="group" aria-label="選項列表"></div>
+
+        <div id="feedback-box" class="feedback-box hidden" aria-live="polite">
+          <div class="feedback-title" id="feedback-title"></div>
+          <p class="feedback-exp" id="feedback-exp"></p>
+          <div style="display:flex; justify-content:flex-end; margin-top: 4px;">
+            <button type="button" class="btn btn-primary" id="btn-next-question" onclick="advanceAfterAnswer()">
+              下一題
+              <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: WARM WOODEN SHOP -->
+    <section id="view-shop" class="shop-container hidden" aria-label="木造休息站商店">
+      <div class="shop-scene-banner">
+        <!-- Hand-drawn Wooden Cabin Shop SVG -->
+        <svg class="shop-svg" viewBox="0 0 880 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g filter="url(#pencil-sketch)">
+            <!-- Warm Wood Wall -->
+            <rect width="880" height="220" fill="var(--pencil-wood-light)" />
+            <line x1="0" y1="55" x2="880" y2="55" stroke="var(--pencil-wood)" stroke-width="2.5" opacity="0.55" />
+            <line x1="0" y1="110" x2="880" y2="110" stroke="var(--pencil-wood)" stroke-width="2.5" opacity="0.55" />
+            <line x1="0" y1="165" x2="880" y2="165" stroke="var(--pencil-wood)" stroke-width="2.5" opacity="0.55" />
+            <!-- Timber Pillars -->
+            <rect x="28" y="0" width="34" height="220" fill="var(--pencil-wood)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+            <rect x="818" y="0" width="34" height="220" fill="var(--pencil-wood)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+            <!-- Awning Stripes -->
+            <path d="M0 0 L880 0 L880 34 Q825 50 770 34 Q715 50 660 34 Q605 50 550 34 Q495 50 440 34 Q385 50 330 34 Q275 50 220 34 Q165 50 110 34 Q55 50 0 34 Z" fill="var(--tertiary-container)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+            <!-- Hanging Lanterns -->
+            <line x1="175" y1="36" x2="175" y2="62" stroke="var(--pencil-ink)" stroke-width="2" />
+            <ellipse cx="175" cy="80" rx="18" ry="20" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="2.2" />
+            <line x1="705" y1="36" x2="705" y2="62" stroke="var(--pencil-ink)" stroke-width="2" />
+            <ellipse cx="705" cy="80" rx="18" ry="20" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="2.2" />
+            <!-- Wooden Signboard -->
+            <rect x="285" y="42" width="310" height="62" rx="10" fill="var(--surface-paper-card)" stroke="var(--pencil-ink)" stroke-width="3" />
+            <text x="440" y="81" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="24" font-weight="900" fill="var(--pencil-wood-dark)">森林木造休息站</text>
+            <!-- Cozy Counter & Owl Keeper -->
+            <rect x="90" y="168" width="700" height="52" fill="var(--pencil-wood-mid)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+            <rect x="80" y="158" width="720" height="16" rx="4" fill="var(--pencil-wood-dark)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+            <!-- Shopkeeper Owl -->
+            <ellipse cx="440" cy="134" rx="28" ry="26" fill="var(--pencil-earth)" stroke="var(--pencil-ink)" stroke-width="2.4" />
+            <circle cx="429" cy="128" r="8" fill="var(--surface-paper-card)" stroke="var(--pencil-ink)" stroke-width="2" />
+            <circle cx="451" cy="128" r="8" fill="var(--surface-paper-card)" stroke="var(--pencil-ink)" stroke-width="2" />
+            <circle cx="429" cy="128" r="3" fill="var(--pencil-ink)" />
+            <circle cx="451" cy="128" r="3" fill="var(--pencil-ink)" />
+            <polygon points="436,134 444,134 440,141" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+          </g>
+        </svg>
+        <div class="shop-greeting">
+          <div>
+            <h2 style="margin:0; font-family:var(--font-headline); font-size:1.3rem;" id="shop-title">恭喜擊敗怪物！歡迎來到休息站</h2>
+            <p style="margin:4px 0 0; color:var(--on-surface-variant);" id="shop-subtitle">用賺來的金幣補充裝備，準備迎接下一場挑戰吧！</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <button type="button" class="btn btn-warm btn-sm" id="btn-shop-drink" onclick="usePotionInShop()">
+              <i data-lucide="heart-pulse" width="16" height="16" aria-hidden="true"></i>
+              使用背包藥水 (+45 HP)
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-next-stage" onclick="proceedToNextStage()">
+              前往下一關
+              <i data-lucide="sword" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="shop-status-msg" class="shop-status-msg hidden" aria-live="polite"></div>
+
+      <div class="shop-grid">
+        <!-- Item 1: Healing Potion -->
+        <article class="shop-item-card">
+          <div>
+            <div class="shop-item-head">
+              <div class="shop-item-icon">
+                <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+                  <g filter="url(#pencil-sketch)">
+                    <rect x="26" y="10" width="12" height="8" rx="2" fill="var(--pencil-wood-light)" stroke="var(--pencil-ink)" stroke-width="2" />
+                    <path d="M24 18 L40 18 L39 26 L50 40 Q52 54 32 54 Q12 54 14 40 L25 26 Z" fill="var(--pencil-potion)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+                    <path d="M22 38 Q32 34 42 38 L46 45 Q32 51 18 45 Z" fill="var(--pencil-potion-light)" opacity="0.7" />
+                    <path d="M32 33 L32 45 M26 39 L38 39" stroke="var(--surface-paper-card)" stroke-width="3" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <h3 class="shop-item-title">回血藥水</h3>
+                <span class="shop-price-tag">40 金幣</span>
+              </div>
+            </div>
+            <p style="margin: var(--space-md) 0 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+              散發草莓香氣的治療魔藥，可隨時在商店或戰鬥中飲用，恢復 <strong>+45 HP</strong>。
+            </p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">持有：<strong id="shop-potion-owned">0</strong> 個</span>
+            <button type="button" class="btn btn-primary btn-sm" id="buy-potion-btn" onclick="buyItem('potion')">購買藥水</button>
+          </div>
+        </article>
+
+        <!-- Item 2: Attack Crystal -->
+        <article class="shop-item-card">
+          <div>
+            <div class="shop-item-head">
+              <div class="shop-item-icon">
+                <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+                  <g filter="url(#pencil-sketch)">
+                    <polygon points="32,6 48,22 44,52 32,58 20,52 16,22" fill="var(--pencil-crystal)" stroke="var(--pencil-ink)" stroke-width="2.5" stroke-linejoin="round" />
+                    <polygon points="32,6 48,22 32,32 16,22" fill="var(--pencil-crystal-light)" opacity="0.85" />
+                    <line x1="32" y1="6" x2="32" y2="58" stroke="var(--pencil-ink)" stroke-width="1.8" opacity="0.6" />
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <h3 class="shop-item-title">攻擊水晶</h3>
+                <span class="shop-price-tag">65 金幣</span>
+              </div>
+            </div>
+            <p style="margin: var(--space-md) 0 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+              鑲嵌在法杖頂端的魔力結晶，購買後立刻生效，永久提升魔法攻擊力 <strong>+10 ATK</strong>！
+            </p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">已強化：<strong id="shop-crystal-owned">0</strong> 次</span>
+            <button type="button" class="btn btn-primary btn-sm" id="buy-crystal-btn" onclick="buyItem('crystal')">購買水晶</button>
+          </div>
+        </article>
+
+        <!-- Item 3: Revival Talisman -->
+        <article class="shop-item-card">
+          <div>
+            <div class="shop-item-head">
+              <div class="shop-item-icon">
+                <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+                  <g filter="url(#pencil-sketch)">
+                    <rect x="20" y="10" width="24" height="44" rx="4" fill="var(--pencil-talisman)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+                    <rect x="17" y="8" width="30" height="7" rx="3" fill="var(--pencil-wood)" stroke="var(--pencil-ink)" stroke-width="2" />
+                    <path d="M27 24 L37 24 M32 20 L32 42 M26 34 Q32 28 38 34" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <h3 class="shop-item-title">復活符</h3>
+                <span class="shop-price-tag">90 金幣</span>
+              </div>
+            </div>
+            <p style="margin: var(--space-md) 0 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+              寫滿守護祝禱的護身符，當 HP 歸零時可使用它奇蹟復活並恢復 <strong>60 HP</strong>。
+            </p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">持有：<strong id="shop-talisman-owned">0</strong> 張</span>
+            <button type="button" class="btn btn-primary btn-sm" id="buy-talisman-btn" onclick="buyItem('talisman')">購買復活符</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SETTLEMENT (VICTORY OR DEFEAT) -->
+    <section id="view-result" class="result-shell hidden" aria-label="冒險結算與複習">
+      <div class="rank-hero-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-lg); flex:1;">
+          <div class="rank-medal">
+            <span class="rank-letter" id="result-rank-letter">S</span>
+            <span class="rank-sub" id="result-rank-sub">試煉評級</span>
+          </div>
+          <div>
+            <span class="kicker" id="result-kicker">試煉通關達成！</span>
+            <h2 style="margin:0.2rem 0; font-family:var(--font-headline); font-size:clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem);" id="result-heading">
+              恭喜成為《過故人莊》大魔導士！
+            </h2>
+            <p style="margin:0; color:var(--on-surface-variant); max-width:54ch;" id="result-summary">
+              你成功通過了五大關卡的考驗，把孟浩然筆下的田園情誼與詩詞知識全都掌握了！
+            </p>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn-warm hidden" id="btn-revive-now" onclick="useRevivalTalisman()">
+            <i data-lucide="sparkles" width="18" height="18" aria-hidden="true"></i>
+            使用復活符重生 (+60 HP)
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-export-report" onclick="exportReport()">
+            <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+            匯出戰績筆記
+          </button>
+          <button type="button" class="btn btn-primary" onclick="restartAdventure()">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            再次挑戰試煉
+          </button>
+        </div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="card">
+          <div class="stat-label">答題正確率</div>
+          <div class="stat-value" id="res-accuracy" style="font-size:1.75rem; color:var(--primary);">100%</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">答對題數 / 總作答</div>
+          <div class="stat-value" id="res-counts" style="font-size:1.75rem;">0 / 0</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">最高連勝</div>
+          <div class="stat-value" id="res-best-combo" style="font-size:1.75rem; color:var(--tertiary);">0</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">通關關卡</div>
+          <div class="stat-value" id="res-stages" style="font-size:1.75rem;">5 / 5</div>
+        </div>
+      </div>
+
+      <!-- Canopy Featured Leaf Highlight Card: Mistake Notebook / Mastery -->
+      <div class="card is-leaf-highlight" id="result-highlight-card">
+        <h3 style="margin:0 0 0.4rem; font-family:var(--font-headline); font-size:1.25rem;" id="mistake-section-title">
+          冒險複習筆記
+        </h3>
+        <p style="margin:0; font-size:0.95rem;" id="mistake-section-desc">
+          以下整理了本次挑戰中曾經答錯的題目與詳解，複習一次記憶更深刻！
+        </p>
+      </div>
+
+      <div id="mistake-list" class="mistake-list"></div>
+    </section>
+
+    <footer style="text-align:center; font-size:0.82rem; color:var(--on-surface-variant); padding-top:var(--space-sm);">
+      題庫內容改編自《過故人莊》教學筆記（共 40 題四選一題庫）· 練習進度將自動保存
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. 40-Question Source Bank (Grounded in《過故人莊》note)
+    // =========================================================================
+    const QUESTION_BANK = [
+      {
+        id: 1, tag: `詩人與文學史`,
+        q: `《過故人莊》的作者是誰？`,
+        correct: `孟浩然`,
+        wrongs: [`王維`, `李白`, `杜甫`],
+        exp: `《過故人莊》是盛唐詩人孟浩然拜訪老朋友農莊後寫下的代表作，充滿田園情誼。`
+      },
+      {
+        id: 2, tag: `詩派流別`,
+        q: `孟浩然是唐朝哪一個詩派的代表詩人？`,
+        correct: `山水田園派`,
+        wrongs: [`邊塞派`, `浪漫派`, `社會寫實派`],
+        exp: `孟浩然擅長描寫自然山林與農村閒適生活，是盛唐「山水田園詩派」的重要代表。`
+      },
+      {
+        id: 3, tag: `詩人並稱`,
+        q: `孟浩然與唐朝哪一位詩人齊名，合稱「王孟」？`,
+        correct: `王維`,
+        wrongs: [`王昌齡`, `王之渙`, `王安石`],
+        exp: `王維與孟浩然同為山水田園詩派的代表人物，後人將兩人並稱「王孟」。`
+      },
+      {
+        id: 4, tag: `詩體格律`,
+        q: `《過故人莊》在體裁上屬於下列何者？`,
+        correct: `五言律詩`,
+        wrongs: [`五言絕句`, `七言律詩`, `七言絕句`],
+        exp: `全詩共八句、每句五個字，且中間兩聯對仗工整、押平聲韻，屬於「五言律詩」。`
+      },
+      {
+        id: 5, tag: `詩體格律`,
+        q: `《過故人莊》全首詩一共有幾句？`,
+        correct: `八句`,
+        wrongs: [`四句`, `六句`, `十句`],
+        exp: `律詩固定有四聯（首聯、頷聯、頸聯、尾聯），每聯兩句，因此全詩共有八句。`
+      },
+      {
+        id: 6, tag: `詩體格律`,
+        q: `《過故人莊》全詩一共由多少個字組成？`,
+        correct: `四十個字`,
+        wrongs: [`二十個字`, `二十八個字`, `五十六個字`],
+        exp: `五言律詩每句 5 字、共有 8 句，5 × 8 ＝ 40，全詩總計四十個字（不含詩題）。`
+      },
+      {
+        id: 7, tag: `字詞解釋`,
+        q: `詩題中的「過」字，在詩中的正確意思是？`,
+        correct: `拜訪`,
+        wrongs: [`經過`, `犯錯`, `超過`],
+        exp: `「過故人莊」是指「拜訪老朋友的農莊」，這裡的「過」作動詞「拜訪、探望」解。`
+      },
+      {
+        id: 8, tag: `字詞解釋`,
+        q: `詩題中的「故人」是指什麼人？`,
+        correct: `老朋友`,
+        wrongs: [`已過世的人`, `家中長輩`, `陌生人`],
+        exp: `「故」有舊的意思，「故人」在古詩中常指老朋友、舊識。`
+      },
+      {
+        id: 9, tag: `字詞解釋`,
+        q: `「故人具雞黍」中的「具」字，意思是什麼？`,
+        correct: `準備`,
+        wrongs: [`器具`, `具備條件`, `齊全`],
+        exp: `「具」是動詞，指「準備、備辦」，描寫老朋友熱情地準備飯菜款待詩人。`
+      },
+      {
+        id: 10, tag: `修辭與字義`,
+        q: `「故人具雞黍」的「雞黍」，在詩中借代指什麼？`,
+        correct: `招待客人的家常飯菜`,
+        wrongs: [`昂貴的山珍海味`, `祭祀祖先的供品`, `餵養家禽的飼料`],
+        exp: `雞和黃米飯是農家常見的食物，「雞黍」用來借代招待客人的豐盛家常飯菜。`
+      },
+      {
+        id: 11, tag: `字音與部首`,
+        q: `關於「黍」字的說明，下列何者正確？`,
+        correct: `讀音為ㄕㄨˇ，是一種黏性穀物`,
+        wrongs: [`讀音為ㄙㄨ，是一種豆類`, `讀音為ㄕㄨˊ，是指蔬菜`, `讀音為ㄕㄨˇ，部首是禾部`],
+        exp: `「黍」讀作 ㄕㄨˇ，本身就是「黍部」，指具有黏性的穀物（黃米）。`
+      },
+      {
+        id: 12, tag: `字詞解釋`,
+        q: `「綠樹村邊合」中的「合」字，最恰當的解釋是？`,
+        correct: `環繞包圍`,
+        wrongs: [`關閉閉合`, `聚集開會`, `合格符合`],
+        exp: `翠綠的樹木在村莊四周「環繞包圍」著，讓人感覺村莊充滿生氣與寧靜。`
+      },
+      {
+        id: 13, tag: `字詞解釋`,
+        q: `「青山郭外斜」中的「郭」字，在詩中指的是什麼？`,
+        correct: `村莊的外城`,
+        wrongs: [`內部的庭院`, `高聳的山丘`, `寬闊的河流`],
+        exp: `古代「城」指內城牆，「郭」指外城牆；「郭外」就是指村莊外城之外。`
+      },
+      {
+        id: 14, tag: `詩詞音韻`,
+        q: `在古詩吟誦押韻時，「青山郭外斜」的「斜」字古代讀音為何？`,
+        correct: `ㄒㄧㄚˊ`,
+        wrongs: [`ㄒㄧㄝˊ`, `ㄒㄧㄝˇ`, `ㄑㄧㄚˊ`],
+        exp: `為了和全詩的「家、麻、花」押韻，「斜」在古音與詩詞吟誦時讀作 ㄒㄧㄚˊ。`
+      },
+      {
+        id: 15, tag: `詞性與涵義`,
+        q: `「青山郭外斜」中的「斜」字，在詩中的詞性與涵義是？`,
+        correct: `動詞，指起伏的青山橫列著`,
+        wrongs: [`形容詞，指道路傾斜不正`, `名詞，指斜坡上的梯田`, `副詞，指歪斜的行走`],
+        exp: `「斜」在句中作動詞用，描繪村外連綿起伏的青山宛如在天邊斜斜橫列著。`
+      },
+      {
+        id: 16, tag: `寫景手法`,
+        q: `詩人使用「合」與「斜」二字，在寫景手法上有何精妙之處？`,
+        correct: `化靜為動，使畫面生動且呼應雀躍心情`,
+        wrongs: [`運用誇飾，表現出村莊地勢險峻`, `描繪聲音，展現大自然的喧鬧熱烈`, `運用倒敘，追憶過去登山的艱辛`],
+        exp: `原本靜止的樹與山，因為「合」與「斜」兩個動詞而顯得活潑生動（化靜為動），也呼應詩人去拜訪朋友的雀躍心情。`
+      },
+      {
+        id: 17, tag: `字詞解釋`,
+        q: `「開軒面場圃」中的「軒」字，指的是房屋的哪一個部位？`,
+        correct: `窗戶`,
+        wrongs: [`門檻`, `屋頂`, `牆角`],
+        exp: `「軒」在這裡指窗戶。「開軒」就是打開窗戶，迎接田園微風與美景。`
+      },
+      {
+        id: 18, tag: `字詞解釋`,
+        q: `「開軒面場圃」中的「場圃」，具體是指哪兩處場所？`,
+        correct: `晒穀場和菜園`,
+        wrongs: [`運動場和花園`, `市集和農田`, `牧場和魚池`],
+        exp: `「場」是平坦的晒穀場，「圃」是種植蔬果的菜園，兩者合起來就是農家常見的工作場所。`
+      },
+      {
+        id: 19, tag: `字詞解釋`,
+        q: `「把酒話桑麻」中的「把」字，意思是？`,
+        correct: `端拿、握持`,
+        wrongs: [`捆綁`, `看守`, `給予`],
+        exp: `「把酒」是指「端起酒杯」，兩人一邊喝酒一邊閒話家常，非常愜意。`
+      },
+      {
+        id: 20, tag: `修辭賞析`,
+        q: `「把酒話桑麻」中的「桑麻」，運用借代修辭代指什麼？`,
+        correct: `農事或農作物`,
+        wrongs: [`絲織衣物`, `中藥藥材`, `居家環境`],
+        exp: `桑樹（養蠶）與麻（織布）是古代重要的農家作物，「桑麻」在詩中用來借代一般的農事與收成。`
+      },
+      {
+        id: 21, tag: `節慶常識`,
+        q: `「待到重陽日，還來就菊花」中的「重陽日」是指農曆何時？`,
+        correct: `九月九日`,
+        wrongs: [`八月十五日`, `五月五日`, `七月七日`],
+        exp: `傳統習俗把「九」視為陽數，農曆九月九日兩九相重，稱為「重陽節」，有賞菊與登高的習俗。`
+      },
+      {
+        id: 22, tag: `字詞解釋`,
+        q: `「還來就菊花」中的「就」字，在詩中的意思是？`,
+        correct: `親近、欣賞`,
+        wrongs: [`遷就、忍受`, `就業、工作`, `完成、成就`],
+        exp: `「就」在這裡是親近、前往欣賞的意思，相約重陽節再來一起賞菊敘舊。`
+      },
+      {
+        id: 23, tag: `詩意理解`,
+        q: `詩人孟浩然在離別時不說再來探訪故人，卻說「還來就菊花」，主要原因為何？`,
+        correct: `菊花是主客情誼的象徵且富含重陽祝福之意`,
+        wrongs: [`詩人只喜愛菊花，不在乎與朋友的情感`, `老朋友家中經營菊花買賣，特地去購買`, `秋天時田園沒有其他農作物可以觀賞`],
+        exp: `「還來就菊花」用重陽賞菊作為再次相聚的美好約定，既不顯得打擾主人，又象徵主客情誼長存與祝福。`
+      },
+      {
+        id: 24, tag: `詩詞押韻`,
+        q: `《過故人莊》全詩押韻的字是哪一組？`,
+        correct: `家、斜、麻、花`,
+        wrongs: [`黍、家、合、斜`, `圃、麻、日、花`, `莊、合、麻、菊`],
+        exp: `律詩偶數句（第 2、4、6、8 句）必須押韻，本詩的韻腳分別為：家、斜（讀 ㄒㄧㄚˊ）、麻、花。`
+      },
+      {
+        id: 25, tag: `格律規則`,
+        q: `根據律詩的格律規則，本詩中哪兩聯必須嚴格對仗？`,
+        correct: `頷聯與頸聯`,
+        wrongs: [`首聯與尾聯`, `首聯與頷聯`, `頸聯與尾聯`],
+        exp: `律詩共分四聯，依序是首聯、頷聯、頸聯、尾聯，其中第二聯（頷聯）與第三聯（頸聯）必須對仗。`
+      },
+      {
+        id: 26, tag: `對仗辨識`,
+        q: `下列哪一組詩句在詞性與結構上呈現對仗關係？`,
+        correct: `綠樹村邊合，青山郭外斜`,
+        wrongs: [`故人具雞黍，邀我至田家`, `待到重陽日，還來就菊花`, `開軒面場圃，待到重陽日`],
+        exp: `「綠樹」對「青山」，「村邊」對「郭外」，「合」對「斜」，字數相等、詞性相同，是最標準的對仗！`
+      },
+      {
+        id: 27, tag: `對仗配對`,
+        q: `在「開軒面場圃，把酒話桑麻」一聯中，「場圃」對仗的詞語是？`,
+        correct: `桑麻`,
+        wrongs: [`把酒`, `開軒`, `重陽`],
+        exp: `「開軒」對「把酒」，「面」對「話」，而「場圃」（名詞）剛好與下句的「桑麻」（名詞）兩兩相對。`
+      },
+      {
+        id: 28, tag: `主旨氣氛`,
+        q: `《過故人莊》全詩所營造出的主要氣氛為何？`,
+        correct: `恬靜閒適、賓主盡歡`,
+        wrongs: [`淒涼哀傷、離情依依`, `緊張懸疑、步步驚心`, `辛酸悲苦、同情農民`],
+        exp: `從翠綠田園風景到開窗喝酒聊農事，再約定重陽再來，整首詩充滿自然恬靜、賓主盡歡的溫暖氣氛。`
+      },
+      {
+        id: 29, tag: `修辭與情境`,
+        q: `詩中「開、面、把、話」連續運用四個動詞，展現出什麼樣的情境？`,
+        correct: `聚會活動的生動熱絡與賓主間的融洽`,
+        wrongs: [`農事操作的繁重辛苦與倉促忙亂`, `詩人急於離開農莊的慌張舉動`, `兩人在餐桌上因意見不合而手足無措`],
+        exp: `打開窗子、面向場圃、端起酒杯、閒話桑麻，四個流暢動詞寫出聚會時輕鬆自在、融洽歡樂的互動。`
+      },
+      {
+        id: 30, tag: `章法結構`,
+        q: `《過故人莊》的章法脈絡按照時間順序推展，其層次依序為何？`,
+        correct: `做客緣起、田園景色、聚會之樂、再聚之約`,
+        wrongs: [`聚會之樂、做客緣起、田園景色、再聚之約`, `田園景色、做客緣起、再聚之約、聚會之樂`, `做客緣起、再聚之約、聚會之樂、田園景色`],
+        exp: `首聯寫受邀做客（緣起）→ 頷聯寫村外風景（田園景色）→ 頸聯寫室內把酒言歡（聚會之樂）→ 尾聯約定重陽再訪（再聚之約）。`
+      },
+      {
+        id: 31, tag: `空間視角`,
+        q: `「綠樹村邊合，青山郭外斜」兩句在空間描寫上的視角推移為何？`,
+        correct: `由近而遠`,
+        wrongs: [`由遠而近`, `由高到低`, `由內到外`],
+        exp: `先看到靠近村莊邊緣的「綠樹」，再望向更遠方外城之外的「青山」，視野是由近處推展到遠方！`
+      },
+      {
+        id: 32, tag: `修辭摹寫`,
+        q: `下列哪一句詩主要運用了「視覺摹寫」修辭？`,
+        correct: `綠樹村邊合，青山郭外斜`,
+        wrongs: [`故人具雞黍，邀我至田家`, `待到重陽日，還來就菊花`, `但有故人供祿米`],
+        exp: `「綠樹」與「青山」呈現出翠綠、青鬱的色彩與景觀畫面，是鮮明的視覺摹寫。`
+      },
+      {
+        id: 33, tag: `一字多音`,
+        q: `下列字詞中的「殷」字，哪一個讀音與其他三者不同？`,
+        correct: `殷紅`,
+        wrongs: [`殷切`, `殷勤`, `殷實`],
+        exp: `「殷紅」指帶黑的暗紅色，讀作 ㄧㄢ；而「殷切、殷勤、殷實」的「殷」都讀作 ㄧㄣ。`
+      },
+      {
+        id: 34, tag: `國字筆畫結構`,
+        q: `下列生字筆畫與部件結構的說明，何者完全正確？`,
+        correct: `「暢」的右半部是「昜」，不是「易」`,
+        wrongs: [`「軒」的右半部是「十」，不是「干」`, `「桑」的下半部是「木」，中間為豎鉤`, `「郭」的左下部是「子」，橫筆向下彎曲`],
+        exp: `「暢」右邊是「昜」（ㄧㄤˊ，多一橫），不是「易」；「軒」右邊是「干」；「桑」下方「木」中間為豎筆不帶鉤；「郭」左下部「子」的最後一筆為挑筆向上。`
+      },
+      {
+        id: 35, tag: `一字多義`,
+        q: `下列詞語中的「過」字，哪一個與「過故人莊」的「過」字意思相同？`,
+        correct: `過訪友人`,
+        wrongs: [`彌補過失`, `路過超商`, `保存過期`],
+        exp: `「過故人莊」的「過」是「拜訪」的意思，與「過訪友人」相同；「彌補過失」指錯誤，「路過」指經過，「過期」指超過期限。`
+      },
+      {
+        id: 36, tag: `句型辨識`,
+        q: `下列哪一個句子屬於「承接複句」？`,
+        correct: `全詩先寫做客緣起，再寫做客之樂，最後以期盼再次相聚作結`,
+        wrongs: [`綠樹村邊合，除了使畫面由靜轉動，也呼應作者訪友的雀躍心情`, `他雖然身處山林，但是依然關心天下大事`, `與其在家空想，不如現在立刻行動`],
+        exp: `「先……再……最後……」依照先後順序接續發生，就是標準的承接複句！（「除了……也……」是遞進，「雖然……但是……」是轉折，「與其……不如……」是選擇。）`
+      },
+      {
+        id: 37, tag: `句型辨識`,
+        q: `下列哪一個句子屬於「遞進複句」？`,
+        correct: `這座山林除了景致清幽，也為遊客帶來心靈的平靜`,
+        wrongs: [`他先整理好書包，再檢查作業，最後上床睡覺`, `如果明天下雨，戶外教學就會延期舉行`, `弟弟一聽到放學鐘聲，就立刻衝出教室`],
+        exp: `「除了……也……」表示在原本意思之上更進一層，屬於遞進複句。`
+      },
+      {
+        id: 38, tag: `延伸閱讀比較`,
+        q: `習作閱讀測驗中杜甫的《江村》與孟浩然的《過故人莊》，兩首詩在內容上的共同點是？`,
+        correct: `都表現出對鄉村自然景致的愛好與閒適`,
+        wrongs: [`都詳細記錄了農民辛勤耕作的過程`, `都在描寫遠方友人前來探訪的歡樂聚會`, `都表達了想要入朝當官展現抱負的渴望`],
+        exp: `杜甫《江村》寫江畔安居的幽靜景致，孟浩然《過故人莊》寫農村作客的田園美景，兩者都流露對鄉村自然與閒適生活的喜愛。`
+      },
+      {
+        id: 39, tag: `延伸閱讀比較`,
+        q: `比較《江村》與《過故人莊》，下列關於兩首詩相異之處的說明何者正確？`,
+        correct: `《過故人莊》敘述朋友情誼，《江村》則描寫天倫之樂`,
+        wrongs: [`《過故人莊》描寫江邊景色，《江村》描寫農田菜園`, `《過故人莊》是七言律詩，《江村》是五言律詩`, `《過故人莊》在夏天聚會，《江村》在秋天聚會`],
+        exp: `《過故人莊》為五言律詩，主角是詩人與老朋友（朋友情誼）；《江村》為七言律詩，寫「老妻畫紙為棋局，稚子敲針作釣鉤」，描寫家人相伴的天倫之樂。`
+      },
+      {
+        id: 40, tag: `核心主旨`,
+        q: `根據本課教材主旨，孟浩然創作《過故人莊》主要抒發了什麼情懷？`,
+        correct: `珍惜朋友間深厚的情誼與田園生活的喜樂`,
+        wrongs: [`批評朝廷政治腐敗並表達懷才不遇的憤懣`, `感嘆時光飛逝與自己容顏漸老的哀愁`, `呼籲世人應重視農民辛勞並節約糧食`],
+        exp: `整首詩文字平易自然，深刻抒發了詩人珍惜老友純真情誼，以及喜愛田園風光的喜樂心情。`
+      }
+    ];
+
+    // =========================================================================
+    // 2. Stages & Monster Illustrations (Hand-drawn Colored-Pencil SVGs)
+    // =========================================================================
+    const STAGES = [
+      { id: 1, name: `野狼`, fullName: `森林野狼`, maxHp: 100, dmg: 18, hitGold: 30, clearGold: 25, key: `wolf` },
+      { id: 2, name: `毒蠍`, fullName: `沼澤毒蠍`, maxHp: 120, dmg: 22, hitGold: 35, clearGold: 35, key: `scorpion` },
+      { id: 3, name: `惡鬼`, fullName: `古廟惡鬼`, maxHp: 150, dmg: 25, hitGold: 40, clearGold: 45, key: `demon` },
+      { id: 4, name: `巨龍`, fullName: `赤炎巨龍`, maxHp: 180, dmg: 28, hitGold: 45, clearGold: 60, key: `dragon` },
+      { id: 5, name: `魔王`, fullName: `暗影魔王`, maxHp: 220, dmg: 32, hitGold: 50, clearGold: 100, key: `boss` }
+    ];
+
+    function getMonsterSVG(key) {
+      if (key === `wolf`) {
+        return `
+          <svg viewBox="0 0 180 180" aria-hidden="true">
+            <g filter="url(#pencil-sketch)">
+              <ellipse cx="92" cy="166" rx="52" ry="10" fill="var(--pencil-ink)" opacity="0.18" />
+              <!-- Tail -->
+              <path d="M132 126 Q168 96 154 72 Q138 88 124 116 Z" fill="var(--pencil-wolf)" stroke="var(--pencil-ink)" stroke-width="3" />
+              <!-- Body -->
+              <ellipse cx="102" cy="126" rx="38" ry="26" fill="var(--pencil-wolf)" stroke="var(--pencil-ink)" stroke-width="3" />
+              <!-- Legs -->
+              <path d="M74 142 L72 165 M94 144 L92 165 M114 144 L116 165 M128 138 L132 162" stroke="var(--pencil-ink)" stroke-width="6" stroke-linecap="round" />
+              <!-- Head & Ears -->
+              <polygon points="44,64 52,32 70,56" fill="var(--pencil-wolf)" stroke="var(--pencil-ink)" stroke-width="3" stroke-linejoin="round" />
+              <polygon points="74,56 90,30 98,64" fill="var(--pencil-wolf)" stroke="var(--pencil-ink)" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="68" cy="84" r="28" fill="var(--pencil-wolf)" stroke="var(--pencil-ink)" stroke-width="3" />
+              <path d="M40 88 L22 95 L42 104 Z" fill="var(--pencil-wolf-belly)" stroke="var(--pencil-ink)" stroke-width="2.5" stroke-linejoin="round" />
+              <circle cx="24" cy="94" r="4" fill="var(--pencil-ink)" />
+              <circle cx="56" cy="79" r="4" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+              <path d="M48 72 L64 76" stroke="var(--pencil-ink)" stroke-width="2.8" stroke-linecap="round" />
+              <!-- Fluffy chest -->
+              <path d="M58 110 Q72 122 86 110 L76 136 Z" fill="var(--pencil-wolf-belly)" stroke="var(--pencil-ink)" stroke-width="2" />
+            </g>
+          </svg>`;
+      }
+      if (key === `scorpion`) {
+        return `
+          <svg viewBox="0 0 180 180" aria-hidden="true">
+            <g filter="url(#pencil-sketch)">
+              <ellipse cx="92" cy="164" rx="56" ry="10" fill="var(--pencil-ink)" opacity="0.18" />
+              <!-- Curved Stinger Tail -->
+              <path d="M124 122 Q160 95 144 54 Q130 30 98 34" fill="none" stroke="var(--pencil-scorpion)" stroke-width="14" stroke-linecap="round" />
+              <path d="M124 122 Q160 95 144 54 Q130 30 98 34" fill="none" stroke="var(--pencil-ink)" stroke-width="3" stroke-linecap="round" />
+              <polygon points="98,26 80,38 102,42" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+              <!-- Legs -->
+              <path d="M74 140 L60 162 M90 142 L84 164 M108 142 L112 164 M124 138 L138 160" stroke="var(--pencil-ink)" stroke-width="5" stroke-linecap="round" />
+              <!-- Body Segments -->
+              <ellipse cx="96" cy="126" rx="40" ry="22" fill="var(--pencil-scorpion)" stroke="var(--pencil-ink)" stroke-width="3" />
+              <ellipse cx="86" cy="120" rx="22" ry="12" fill="var(--pencil-scorpion-light)" opacity="0.65" />
+              <!-- Pincers -->
+              <path d="M62 122 Q30 108 32 82" fill="none" stroke="var(--pencil-scorpion)" stroke-width="10" stroke-linecap="round" />
+              <circle cx="32" cy="78" r="14" fill="var(--pencil-scorpion-light)" stroke="var(--pencil-ink)" stroke-width="2.8" />
+              <path d="M24 72 L16 60 M38 72 L44 60" stroke="var(--pencil-ink)" stroke-width="3" stroke-linecap="round" />
+              <!-- Eyes -->
+              <circle cx="64" cy="120" r="4" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+              <circle cx="75" cy="120" r="4" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+            </g>
+          </svg>`;
+      }
+      if (key === `demon`) {
+        return `
+          <svg viewBox="0 0 180 180" aria-hidden="true">
+            <g filter="url(#pencil-sketch)">
+              <ellipse cx="90" cy="166" rx="44" ry="10" fill="var(--pencil-ink)" opacity="0.18" />
+              <!-- Horns -->
+              <path d="M64 56 Q52 28 68 24 Q72 42 78 52 Z" fill="var(--pencil-demon-horn)" stroke="var(--pencil-ink)" stroke-width="2.8" />
+              <path d="M116 56 Q128 28 112 24 Q108 42 102 52 Z" fill="var(--pencil-demon-horn)" stroke="var(--pencil-ink)" stroke-width="2.8" />
+              <!-- Body -->
+              <path d="M56 106 Q50 154 66 164 L114 164 Q130 154 124 106 Z" fill="var(--pencil-demon)" stroke="var(--pencil-ink)" stroke-width="3" />
+              <!-- Cloth belt -->
+              <rect x="60" y="132" width="60" height="14" rx="4" fill="var(--pencil-dragon-belly)" stroke="var(--pencil-ink)" stroke-width="2.2" />
+              <!-- Head -->
+              <circle cx="90" cy="82" r="32" fill="var(--pencil-demon)" stroke="var(--pencil-ink)" stroke-width="3" />
+              <circle cx="78" cy="78" r="5" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+              <circle cx="102" cy="78" r="5" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+              <path d="M70 67 L85 73 M110 67 L95 73" stroke="var(--pencil-ink)" stroke-width="3" stroke-linecap="round" />
+              <!-- Fangs grin -->
+              <path d="M74 96 Q90 105 106 96" fill="none" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linecap="round" />
+              <polygon points="78,97 82,90 86,98" fill="var(--surface-paper-card)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+              <polygon points="94,98 98,90 102,97" fill="var(--surface-paper-card)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+              <!-- Spiked Club -->
+              <path d="M36 66 L54 126" stroke="var(--pencil-wood)" stroke-width="11" stroke-linecap="round" />
+              <path d="M36 66 L54 126" stroke="var(--pencil-ink)" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </svg>`;
+      }
+      if (key === `dragon`) {
+        return `
+          <svg viewBox="0 0 190 185" aria-hidden="true">
+            <g filter="url(#pencil-sketch)">
+              <ellipse cx="96" cy="170" rx="56" ry="10" fill="var(--pencil-ink)" opacity="0.18" />
+              <!-- Wings -->
+              <path d="M108 88 L174 36 Q162 84 142 104 Z" fill="var(--pencil-dragon-belly)" stroke="var(--pencil-ink)" stroke-width="2.8" stroke-linejoin="round" />
+              <path d="M106 86 L156 54 L132 96 Z" fill="var(--pencil-dragon)" opacity="0.7" />
+              <!-- Tail -->
+              <path d="M126 142 Q172 142 174 114 Q158 124 126 128 Z" fill="var(--pencil-dragon)" stroke="var(--pencil-ink)" stroke-width="2.8" />
+              <!-- Body -->
+              <ellipse cx="100" cy="124" rx="38" ry="34" fill="var(--pencil-dragon)" stroke="var(--pencil-ink)" stroke-width="3" />
+              <ellipse cx="88" cy="128" rx="22" ry="26" fill="var(--pencil-dragon-belly)" stroke="var(--pencil-ink)" stroke-width="2" />
+              <!-- Head & Snout -->
+              <circle cx="72" cy="70" r="26" fill="var(--pencil-dragon)" stroke="var(--pencil-ink)" stroke-width="3" />
+              <path d="M48 68 L22 76 L48 88 Z" fill="var(--pencil-dragon)" stroke="var(--pencil-ink)" stroke-width="2.8" stroke-linejoin="round" />
+              <!-- Golden Horns -->
+              <polygon points="74,46 86,20 92,48" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="2.4" />
+              <polygon points="88,50 106,28 102,56" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="2.4" />
+              <circle cx="62" cy="66" r="4.5" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="1.5" />
+              <!-- Little flame puff -->
+              <circle cx="14" cy="80" r="6" fill="var(--pencil-sun)" opacity="0.85" />
+              <!-- Feet -->
+              <ellipse cx="78" cy="160" rx="14" ry="7" fill="var(--pencil-dragon)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+              <ellipse cx="116" cy="160" rx="14" ry="7" fill="var(--pencil-dragon)" stroke="var(--pencil-ink)" stroke-width="2.5" />
+            </g>
+          </svg>`;
+      }
+      // boss
+      return `
+        <svg viewBox="0 0 190 190" aria-hidden="true">
+          <g filter="url(#pencil-sketch)">
+            <ellipse cx="95" cy="174" rx="54" ry="10" fill="var(--pencil-ink)" opacity="0.22" />
+            <!-- Floating Cape -->
+            <path d="M52 84 L26 168 Q95 156 164 168 L138 84 Z" fill="var(--pencil-boss)" stroke="var(--pencil-ink)" stroke-width="3" />
+            <!-- Inner Armor -->
+            <path d="M68 88 L60 160 L130 160 L122 88 Z" fill="var(--pencil-demon)" stroke="var(--pencil-ink)" stroke-width="2.8" />
+            <!-- Floating Orb -->
+            <circle cx="38" cy="92" r="14" fill="var(--pencil-boss-glow)" stroke="var(--pencil-ink)" stroke-width="2.4" />
+            <circle cx="38" cy="92" r="6" fill="var(--pencil-sun)" />
+            <!-- Crowned Head -->
+            <circle cx="95" cy="64" r="28" fill="var(--pencil-boss)" stroke="var(--pencil-ink)" stroke-width="3" />
+            <polygon points="66,44 74,18 88,36 95,12 102,36 116,18 124,44" fill="var(--pencil-sun)" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linejoin="round" />
+            <!-- Glowing Eyes -->
+            <polygon points="76,62 88,66 78,70" fill="var(--pencil-sun)" />
+            <polygon points="114,62 102,66 112,70" fill="var(--pencil-sun)" />
+            <!-- Runic Chest Crest -->
+            <polygon points="95,104 108,120 95,136 82,120" fill="var(--pencil-boss-glow)" stroke="var(--pencil-ink)" stroke-width="2" />
+          </g>
+        </svg>`;
+    }
+
+    // =========================================================================
+    // 3. Game State & Persistence
+    // =========================================================================
+    const SHOP_PRICES = { potion: 40, crystal: 65, talisman: 90 };
+    const OPTION_KEYS = [`A`, `B`, `C`, `D`];
+
+    let audioCtx = null;
+    let gameState = createInitialState();
+    let currentView = `battle`; // 'battle' | 'shop' | 'result'
+    let isAnswered = false;
+    let currentOptions = [];
+    let currentCorrectIdx = 0;
+
+    function createInitialState() {
+      const shuffledIds = shuffleArray(QUESTION_BANK.map(q => q.id));
+      return {
+        hp: 100,
+        maxHp: 100,
+        gold: 50,
+        atk: 25,
+        crystalsBought: 0,
+        potions: 0,
+        talismans: 0,
+        stageIndex: 0,
+        monsterHp: STAGES[0].maxHp,
+        deck: shuffledIds,
+        deckPos: 0,
+        answeredCount: 0,
+        correctCount: 0,
+        combo: 0,
+        bestCombo: 0,
+        mistakes: [],
+        status: `playing` // 'playing' | 'shop' | 'victory' | 'defeat'
+      };
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    let soundEnabled = true;
+
+    async function saveGameState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            gameState: gameState,
+            soundEnabled: soundEnabled
+          });
+        } catch (err) {
+          // Ignore transient host storage errors gracefully
+        }
+      }
+    }
+
+    async function initGame() {
+      let restored = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          restored = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          restored = null;
+        }
+      }
+
+      if (restored && restored.gameState && typeof restored.gameState.hp === `number`) {
+        gameState = restored.gameState;
+        if (typeof restored.soundEnabled === `boolean`) {
+          soundEnabled = restored.soundEnabled;
+        }
+      } else {
+        gameState = createInitialState();
+        await saveGameState();
+      }
+
+      updateSoundButton();
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // 4. Web Audio Synthesis (Safe, Zero External Assets)
+    // =========================================================================
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === `hit`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === `hurt`) {
+          osc.type = `sawtooth`;
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === `buy`) {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(659.25, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === `win`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          osc.frequency.setValueAtTime(1046.5, now + 0.3);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now);
+          osc.stop(now + 0.56);
+        }
+      } catch (e) {
+        // Audio optional
+      }
+    }
+
+    // =========================================================================
+    // 5. Rendering Logic
+    // =========================================================================
+    function renderAll() {
+      renderStageStrip();
+      renderHUD();
+
+      const viewBattle = document.getElementById(`view-battle`);
+      const viewShop = document.getElementById(`view-shop`);
+      const viewResult = document.getElementById(`view-result`);
+      if (!viewBattle || !viewShop || !viewResult) return;
+
+      viewBattle.classList.add(`hidden`);
+      viewShop.classList.add(`hidden`);
+      viewResult.classList.add(`hidden`);
+
+      if (gameState.status === `playing`) {
+        currentView = `battle`;
+        viewBattle.classList.remove(`hidden`);
+        renderBattleStage();
+        renderQuestion();
+      } else if (gameState.status === `shop`) {
+        currentView = `shop`;
+        viewShop.classList.remove(`hidden`);
+        renderShop();
+      } else {
+        currentView = `result`;
+        viewResult.classList.remove(`hidden`);
+        renderResult();
+      }
+    }
+
+    function renderStageStrip() {
+      const container = document.getElementById(`stage-cells`);
+      if (!container) return;
+      container.innerHTML = STAGES.map((st, idx) => {
+        let cls = `stage-cell`;
+        let mark = ``;
+        if (gameState.status === `victory` || idx < gameState.stageIndex) {
+          cls += ` is-cleared`;
+          mark = `✓ `;
+        } else if (idx === gameState.stageIndex && gameState.status === `playing`) {
+          cls += ` is-current`;
+        }
+        return `<span class="${cls}">${mark}第${st.id}關 ${st.name}</span>`;
+      }).join(``);
+    }
+
+    function renderHUD() {
+      const hpEl = document.getElementById(`hud-hp`);
+      const hpBar = document.getElementById(`hud-hp-bar`);
+      const goldEl = document.getElementById(`hud-gold`);
+      const atkEl = document.getElementById(`hud-atk`);
+      const progEl = document.getElementById(`hud-progress`);
+
+      if (hpEl) hpEl.textContent = `${gameState.hp} / ${gameState.maxHp}`;
+      if (hpBar) {
+        const pct = Math.max(0, Math.min(100, Math.round((gameState.hp / gameState.maxHp) * 100)));
+        hpBar.style.width = `${pct}%`;
+        hpBar.classList.toggle(`is-low`, pct <= 30);
+      }
+      if (goldEl) goldEl.textContent = `${gameState.gold}`;
+      if (atkEl) atkEl.textContent = `${gameState.atk}`;
+      if (progEl) progEl.textContent = `${gameState.combo} 連勝 · 已答 ${gameState.answeredCount} 題`;
+    }
+
+    function renderBattleStage() {
+      const stage = STAGES[gameState.stageIndex] || STAGES[0];
+      const badge = document.getElementById(`battle-stage-badge`);
+      const hpText = document.getElementById(`enemy-hp-text`);
+      const hpBar = document.getElementById(`enemy-hp-bar`);
+      const monsterActor = document.getElementById(`monster-actor`);
+      const potionCount = document.getElementById(`bag-potion-count`);
+      const talismanCount = document.getElementById(`bag-talisman-count`);
+      const usePotionBtn = document.getElementById(`btn-use-potion-battle`);
+
+      if (badge) badge.textContent = `第 ${stage.id} 關 · ${stage.fullName}`;
+      if (hpText) hpText.textContent = `HP ${gameState.monsterHp} / ${stage.maxHp}`;
+      if (hpBar) {
+        const pct = Math.max(0, Math.min(100, Math.round((gameState.monsterHp / stage.maxHp) * 100)));
+        hpBar.style.width = `${pct}%`;
+      }
+      if (monsterActor) {
+        monsterActor.classList.toggle(`is-defeated`, gameState.monsterHp <= 0);
+        monsterActor.innerHTML = getMonsterSVG(stage.key);
+      }
+      if (potionCount) potionCount.textContent = `${gameState.potions}`;
+      if (talismanCount) talismanCount.textContent = `${gameState.talismans}`;
+      if (usePotionBtn) {
+        usePotionBtn.disabled = gameState.potions <= 0 || gameState.hp >= gameState.maxHp || isAnswered;
+      }
+    }
+
+    function getCurrentQuestionObj() {
+      if (gameState.deckPos >= gameState.deck.length) {
+        // Reshuffle mistakes first if any, then remaining questions so user never runs out
+        const mistakeIds = gameState.mistakes.map(m => m.id);
+        const allIds = QUESTION_BANK.map(q => q.id);
+        const freshPool = shuffleArray(allIds.filter(id => !mistakeIds.includes(id)));
+        gameState.deck = shuffleArray(mistakeIds).concat(freshPool);
+        gameState.deckPos = 0;
+      }
+      const qId = gameState.deck[gameState.deckPos];
+      return QUESTION_BANK.find(q => q.id === qId) || QUESTION_BANK[0];
+    }
+
+    function renderQuestion() {
+      isAnswered = false;
+      const qObj = getCurrentQuestionObj();
+      const tagEl = document.getElementById(`q-category-tag`);
+      const counterEl = document.getElementById(`q-counter-tag`);
+      const promptEl = document.getElementById(`q-prompt`);
+      const optionsEl = document.getElementById(`options-list`);
+      const feedbackBox = document.getElementById(`feedback-box`);
+
+      if (tagEl) tagEl.textContent = qObj.tag;
+      if (counterEl) counterEl.textContent = `第 ${gameState.answeredCount + 1} 題`;
+      if (promptEl) promptEl.textContent = qObj.q;
+      if (feedbackBox) feedbackBox.classList.add(`hidden`);
+
+      // Shuffle 4 options
+      const mixed = shuffleArray([
+        { text: qObj.correct, isCorrect: true },
+        { text: qObj.wrongs[0], isCorrect: false },
+        { text: qObj.wrongs[1], isCorrect: false },
+        { text: qObj.wrongs[2], isCorrect: false }
+      ]);
+      currentOptions = mixed;
+      currentCorrectIdx = mixed.findIndex(o => o.isCorrect);
+
+      if (optionsEl) {
+        optionsEl.innerHTML = mixed.map((opt, idx) => `
+          <button type="button" class="option-btn" id="opt-btn-${idx}" onclick="selectOption(${idx})">
+            <span class="option-key">${OPTION_KEYS[idx]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `).join(``);
+      }
+    }
+
+    // =========================================================================
+    // 6. Combat & Interactions (Hoisted function declarations for onclick)
+    // =========================================================================
+    function triggerAnimation(elId, className, durationMs) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+      setTimeout(() => {
+        el.classList.remove(className);
+      }, durationMs);
+    }
+
+    function showFloatingDmg(text, isEnemyTarget) {
+      const badge = document.getElementById(`floating-dmg`);
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = `floating-dmg ${isEnemyTarget ? `is-enemy` : `is-player`}`;
+      void badge.offsetWidth;
+      setTimeout(() => {
+        badge.classList.add(`hidden`);
+      }, 840);
+    }
+
+    function selectOption(chosenIdx) {
+      if (isAnswered || gameState.status !== `playing`) return;
+      isAnswered = true;
+
+      const qObj = getCurrentQuestionObj();
+      const stage = STAGES[gameState.stageIndex] || STAGES[0];
+      const chosen = currentOptions[chosenIdx];
+      const isRight = Boolean(chosen && chosen.isCorrect);
+
+      // Lock all option buttons & highlight correct/wrong
+      for (let i = 0; i < currentOptions.length; i++) {
+        const btn = document.getElementById(`opt-btn-${i}`);
+        if (!btn) continue;
+        btn.disabled = true;
+        if (i === currentCorrectIdx) {
+          btn.classList.add(`is-correct`);
+        } else if (i === chosenIdx && !isRight) {
+          btn.classList.add(`is-wrong`);
+        }
+      }
+
+      gameState.answeredCount += 1;
+
+      const feedbackBox = document.getElementById(`feedback-box`);
+      const feedbackTitle = document.getElementById(`feedback-title`);
+      const feedbackExp = document.getElementById(`feedback-exp`);
+      const nextBtn = document.getElementById(`btn-next-question`);
+
+      if (isRight) {
+        gameState.correctCount += 1;
+        gameState.combo += 1;
+        if (gameState.combo > gameState.bestCombo) gameState.bestCombo = gameState.combo;
+
+        const comboBonus = gameState.combo >= 3 ? 5 : 0;
+        const earnedGold = stage.hitGold + comboBonus;
+        gameState.gold += earnedGold;
+        gameState.monsterHp = Math.max(0, gameState.monsterHp - gameState.atk);
+
+        playTone(gameState.monsterHp === 0 ? `win` : `hit`);
+        triggerAnimation(`mage-actor`, `is-attacking`, 430);
+        triggerAnimation(`spell-bolt`, `is-flying`, 390);
+        triggerAnimation(`monster-actor`, `is-hit`, 430);
+        showFloatingDmg(`-${gameState.atk} 魔攻!`, true);
+
+        if (feedbackBox) feedbackBox.classList.remove(`hidden`, `is-error`);
+        if (feedbackTitle) {
+          const comboText = comboBonus > 0 ? `（連勝獎勵 +${comboBonus} 金幣！）` : ``;
+          feedbackTitle.textContent = `答對了！造成 ${gameState.atk} 點魔法傷害，獲得 ${earnedGold} 金幣 ${comboText}`;
+        }
+        if (feedbackExp) feedbackExp.textContent = `解析：${qObj.exp}`;
+      } else {
+        gameState.combo = 0;
+        gameState.hp = Math.max(0, gameState.hp - stage.dmg);
+
+        // Save mistake for review if not already saved
+        if (!gameState.mistakes.some(m => m.id === qObj.id)) {
+          gameState.mistakes.push({
+            id: qObj.id,
+            q: qObj.q,
+            chosen: chosen ? chosen.text : ``,
+            correct: qObj.correct,
+            exp: qObj.exp
+          });
+        }
+
+        playTone(`hurt`);
+        triggerAnimation(`monster-actor`, `is-lunging`, 430);
+        triggerAnimation(`mage-actor`, `is-hurt`, 400);
+        showFloatingDmg(`-${stage.dmg} HP`, false);
+
+        if (feedbackBox) {
+          feedbackBox.classList.remove(`hidden`);
+          feedbackBox.classList.add(`is-error`);
+        }
+        if (feedbackTitle) {
+          feedbackTitle.textContent = `答錯了！受到 ${stage.fullName} 攻擊（-${stage.dmg} HP）｜正確答案：${OPTION_KEYS[currentCorrectIdx]}. ${qObj.correct}`;
+        }
+        if (feedbackExp) feedbackExp.textContent = `解析：${qObj.exp}`;
+      }
+
+      // Configure Next button label based on outcome
+      if (nextBtn) {
+        if (gameState.hp <= 0) {
+          nextBtn.innerHTML = `查看戰況 <i data-lucide="shield-alert" width="18" height="18" aria-hidden="true"></i>`;
+        } else if (gameState.monsterHp <= 0) {
+          if (gameState.stageIndex >= STAGES.length - 1) {
+            nextBtn.innerHTML = `魔王倒下了！前往通關結算 <i data-lucide="trophy" width="18" height="18" aria-hidden="true"></i>`;
+          } else {
+            nextBtn.innerHTML = `擊敗${stage.name}！進入木造商店 <i data-lucide="shopping-bag" width="18" height="18" aria-hidden="true"></i>`;
+          }
+        } else {
+          nextBtn.innerHTML = `下一題 <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>`;
+        }
+      }
+
+      renderHUD();
+      renderBattleStage();
+      saveGameState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function advanceAfterAnswer() {
+      const stage = STAGES[gameState.stageIndex] || STAGES[0];
+      gameState.deckPos += 1;
+
+      if (gameState.hp <= 0) {
+        gameState.status = `defeat`;
+      } else if (gameState.monsterHp <= 0) {
+        gameState.gold += stage.clearGold;
+        if (gameState.stageIndex >= STAGES.length - 1) {
+          gameState.status = `victory`;
+          playTone(`win`);
+        } else {
+          gameState.status = `shop`;
+        }
+      }
+
+      saveGameState();
+      renderAll();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function usePotionInBattle() {
+      if (gameState.potions <= 0 || gameState.hp >= gameState.maxHp || isAnswered) return;
+      gameState.potions -= 1;
+      const before = gameState.hp;
+      gameState.hp = Math.min(gameState.maxHp, gameState.hp + 45);
+      const healed = gameState.hp - before;
+      playTone(`buy`);
+      showFloatingDmg(`+${healed} HP`, false);
+      renderHUD();
+      renderBattleStage();
+      saveGameState();
+    }
+
+    // =========================================================================
+    // 7. Wooden Shop Interactions
+    // =========================================================================
+    function renderShop() {
+      const clearedStage = STAGES[gameState.stageIndex] || STAGES[0];
+      const nextStage = STAGES[gameState.stageIndex + 1];
+      const titleEl = document.getElementById(`shop-title`);
+      const subEl = document.getElementById(`shop-subtitle`);
+      const nextBtn = document.getElementById(`btn-next-stage`);
+      const potionOwned = document.getElementById(`shop-potion-owned`);
+      const crystalOwned = document.getElementById(`shop-crystal-owned`);
+      const talismanOwned = document.getElementById(`shop-talisman-owned`);
+      const drinkBtn = document.getElementById(`btn-shop-drink`);
+      const buyPotionBtn = document.getElementById(`buy-potion-btn`);
+      const buyCrystalBtn = document.getElementById(`buy-crystal-btn`);
+      const buyTalismanBtn = document.getElementById(`buy-talisman-btn`);
+
+      if (titleEl) titleEl.textContent = `恭喜擊敗第 ${clearedStage.id} 關「${clearedStage.fullName}」！`;
+      if (subEl) subEl.textContent = `獲得通關賞金 +${clearedStage.clearGold} 金幣！目前剩餘 ${gameState.hp} HP、${gameState.gold} 金幣。`;
+      if (nextBtn && nextStage) {
+        nextBtn.innerHTML = `整裝前往第 ${nextStage.id} 關（${nextStage.fullName}） <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>`;
+      }
+
+      if (potionOwned) potionOwned.textContent = `${gameState.potions}`;
+      if (crystalOwned) crystalOwned.textContent = `${gameState.crystalsBought}`;
+      if (talismanOwned) talismanOwned.textContent = `${gameState.talismans}`;
+      if (drinkBtn) drinkBtn.disabled = gameState.potions <= 0 || gameState.hp >= gameState.maxHp;
+
+      if (buyPotionBtn) buyPotionBtn.disabled = gameState.gold < SHOP_PRICES.potion;
+      if (buyCrystalBtn) buyCrystalBtn.disabled = gameState.gold < SHOP_PRICES.crystal;
+      if (buyTalismanBtn) buyTalismanBtn.disabled = gameState.gold < SHOP_PRICES.talisman;
+    }
+
+    function showShopNotice(msg, isWarn) {
+      const box = document.getElementById(`shop-status-msg`);
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove(`hidden`, `is-warn`);
+      if (isWarn) box.classList.add(`is-warn`);
+    }
+
+    function buyItem(itemKey) {
+      const price = SHOP_PRICES[itemKey];
+      if (!price || gameState.gold < price) {
+        showShopNotice(`金幣不足！還差 ${price - gameState.gold} 金幣。`, true);
+        return;
+      }
+
+      gameState.gold -= price;
+      if (itemKey === `potion`) {
+        gameState.potions += 1;
+        showShopNotice(`購入「回血藥水」1 瓶！可點擊上方按鈕立即飲用，或留到戰鬥中急救。`, false);
+      } else if (itemKey === `crystal`) {
+        gameState.crystalsBought += 1;
+        gameState.atk += 10;
+        showShopNotice(`嵌入「攻擊水晶」！你的魔法攻擊力提升至 ${gameState.atk}！`, false);
+      } else if (itemKey === `talisman`) {
+        gameState.talismans += 1;
+        showShopNotice(`購入「復活符」1 張！危險時刻能幫你奇蹟復活。`, false);
+      }
+
+      playTone(`buy`);
+      renderHUD();
+      renderShop();
+      saveGameState();
+    }
+
+    function usePotionInShop() {
+      if (gameState.potions <= 0 || gameState.hp >= gameState.maxHp) return;
+      gameState.potions -= 1;
+      const before = gameState.hp;
+      gameState.hp = Math.min(gameState.maxHp, gameState.hp + 45);
+      playTone(`buy`);
+      showShopNotice(`喝下回血藥水，恢復了 +${gameState.hp - before} HP！（目前 ${gameState.hp}/${gameState.maxHp}）`, false);
+      renderHUD();
+      renderShop();
+      saveGameState();
+    }
+
+    function proceedToNextStage() {
+      const notice = document.getElementById(`shop-status-msg`);
+      if (notice) notice.classList.add(`hidden`);
+
+      gameState.stageIndex += 1;
+      if (gameState.stageIndex >= STAGES.length) {
+        gameState.status = `victory`;
+      } else {
+        gameState.monsterHp = STAGES[gameState.stageIndex].maxHp;
+        gameState.status = `playing`;
+      }
+
+      saveGameState();
+      renderAll();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 8. Settlement (Victory / Defeat / Revival / Export)
+    // =========================================================================
+    function renderResult() {
+      const isVictory = gameState.status === `victory`;
+      const accuracy = gameState.answeredCount > 0
+        ? Math.round((gameState.correctCount / gameState.answeredCount) * 100)
+        : 0;
+
+      let rank = `C`;
+      if (isVictory) {
+        if (accuracy >= 90 && gameState.hp >= 60) rank = `S`;
+        else if (accuracy >= 75) rank = `A`;
+        else rank = `B`;
+      }
+
+      const rankLetter = document.getElementById(`result-rank-letter`);
+      const rankSub = document.getElementById(`result-rank-sub`);
+      const kickerEl = document.getElementById(`result-kicker`);
+      const headEl = document.getElementById(`result-heading`);
+      const sumEl = document.getElementById(`result-summary`);
+      const reviveBtn = document.getElementById(`btn-revive-now`);
+
+      const accEl = document.getElementById(`res-accuracy`);
+      const cntEl = document.getElementById(`res-counts`);
+      const comboEl = document.getElementById(`res-best-combo`);
+      const stagesEl = document.getElementById(`res-stages`);
+
+      if (rankLetter) rankLetter.textContent = isVictory ? rank : `敗`;
+      if (rankSub) rankSub.textContent = isVictory ? `通關評級` : `試煉中斷`;
+
+      if (isVictory) {
+        if (kickerEl) kickerEl.textContent = `五大關卡全數通關！`;
+        if (headEl) headEl.textContent = `恭喜獲得「${rank} 級」《過故人莊》大魔導士稱號！`;
+        if (sumEl) sumEl.textContent = `你成功擊敗森林野狼、毒蠍、惡鬼、巨龍與暗影魔王，展現了超群的詩詞知識！`;
+        if (reviveBtn) reviveBtn.classList.add(`hidden`);
+      } else {
+        if (kickerEl) kickerEl.textContent = `HP 歸零・試煉暫停`;
+        if (headEl) headEl.textContent = `在第 ${gameState.stageIndex + 1} 關「${STAGES[gameState.stageIndex].fullName}」倒下了！`;
+        if (sumEl) {
+          sumEl.textContent = gameState.talismans > 0
+            ? `別灰心！你背包裡還持有 ${gameState.talismans} 張「復活符」，可以立刻復活繼續挑戰！`
+            : `別氣餒，看看下方的錯題複習筆記，再重新發起試煉一定能過關！`;
+        }
+        if (reviveBtn) {
+          reviveBtn.classList.toggle(`hidden`, gameState.talismans <= 0);
+        }
+      }
+
+      if (accEl) accEl.textContent = `${accuracy}%`;
+      if (cntEl) cntEl.textContent = `${gameState.correctCount} / ${gameState.answeredCount}`;
+      if (comboEl) comboEl.textContent = `${gameState.bestCombo} 連勝`;
+      const cleared = isVictory ? STAGES.length : gameState.stageIndex;
+      if (stagesEl) stagesEl.textContent = `${cleared} / ${STAGES.length}`;
+
+      // Render Mistake Notebook
+      const hlTitle = document.getElementById(`mistake-section-title`);
+      const hlDesc = document.getElementById(`mistake-section-desc`);
+      const listEl = document.getElementById(`mistake-list`);
+
+      if (gameState.mistakes.length === 0) {
+        if (hlTitle) hlTitle.textContent = `完美紀錄：零錯題達成！`;
+        if (hlDesc) hlDesc.textContent = `你在本次冒險中沒有答錯任何一題，對孟浩然《過故人莊》的掌握度非常出色！`;
+        if (listEl) listEl.innerHTML = ``;
+      } else {
+        if (hlTitle) hlTitle.textContent = `冒險複習筆記（共 ${gameState.mistakes.length} 題）`;
+        if (hlDesc) hlDesc.textContent = `把答錯過的題目再看一遍，下次遇到就能一擊必殺！`;
+        if (listEl) {
+          listEl.innerHTML = gameState.mistakes.map((m, idx) => `
+            <article class="mistake-item">
+              <div style="font-weight:700; color:var(--on-surface);">${idx + 1}. ${m.q}</div>
+              <div style="font-size:0.9rem; color:var(--error);">你的選擇：${m.chosen}</div>
+              <div style="font-size:0.9rem; font-weight:700; color:var(--primary);">正確答案：${m.correct}</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant);">解析：${m.exp}</div>
+            </article>
+          `).join(``);
+        }
+      }
+    }
+
+    function useRevivalTalisman() {
+      if (gameState.talismans <= 0 || gameState.status !== `defeat`) return;
+      gameState.talismans -= 1;
+      gameState.hp = 60;
+      gameState.status = `playing`;
+      playTone(`win`);
+      saveGameState();
+      renderAll();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function restartAdventure() {
+      gameState = createInitialState();
+      saveGameState();
+      renderAll();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function exportReport() {
+      const accuracy = gameState.answeredCount > 0
+        ? Math.round((gameState.correctCount / gameState.answeredCount) * 100)
+        : 0;
+      const lines = [
+        `《過故人莊打怪 RPG：勇士試煉》冒險戰績筆記`,
+        `========================================`,
+        `結果狀態：${gameState.status === `victory` ? `五大關卡全破！` : `挑戰至第 ${gameState.stageIndex + 1} 關`}`,
+        `答題正確率：${accuracy}%（${gameState.correctCount} / ${gameState.answeredCount}）`,
+        `最高連勝：${gameState.bestCombo} 題`,
+        `最終魔法攻擊力：${gameState.atk}`,
+        ``,
+        `--- 錯題複習清單（共 ${gameState.mistakes.length} 題）---`
+      ];
+
+      if (gameState.mistakes.length === 0) {
+        lines.push(`本次挑戰全對，沒有錯題！`);
+      } else {
+        gameState.mistakes.forEach((m, i) => {
+          lines.push(`${i + 1}. ${m.q}`);
+          lines.push(`   正確答案：${m.correct}`);
+          lines.push(`   解析：${m.exp}`);
+        });
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `過故人莊RPG_冒險筆記.txt`
+        });
+      }
+    }
+
+    // =========================================================================
+    // 9. Utility Header Controls & Keyboard Shortcuts
+    // =========================================================================
+    function togglePoemDrawer() {
+      const drawer = document.getElementById(`poem-drawer`);
+      if (!drawer) return;
+      drawer.classList.toggle(`hidden`);
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById(`btn-sound`);
+      if (!btn) return;
+      btn.innerHTML = soundEnabled
+        ? `<i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i> 音效：開`
+        : `<i data-lucide="volume-x" width="16" height="16" aria-hidden="true"></i> 音效：關`;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      updateSoundButton();
+      saveGameState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" width="16" height="16" aria-hidden="true"></i> 再按一次確認重來`;
+        if (window.lucide && typeof window.lucide.createIcons === `function`) {
+          window.lucide.createIcons();
+        }
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> 重新開始`;
+            if (window.lucide && typeof window.lucide.createIcons === `function`) {
+              window.lucide.createIcons();
+            }
+          }
+        }, 3200);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> 重新開始`;
+      restartAdventure();
+    }
+
+    // Keyboard shortcuts: 1-4 / A-D to pick option, Enter/Space to advance
+    document.addEventListener(`keydown`, function(e) {
+      if (currentView !== `battle`) return;
+      const key = e.key.toUpperCase();
+      if (!isAnswered) {
+        if (key === `1` || key === `A`) selectOption(0);
+        else if (key === `2` || key === `B`) selectOption(1);
+        else if (key === `3` || key === `C`) selectOption(2);
+        else if (key === `4` || key === `D`) selectOption(3);
+      } else if (e.key === `Enter`) {
+        advanceAfterAnswer();
+      }
+    });
+
+    window.addEventListener(`DOMContentLoaded`, initGame);
+  </script>
+</body>
+</html>
